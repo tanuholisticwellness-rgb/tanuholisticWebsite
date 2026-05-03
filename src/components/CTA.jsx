@@ -3,6 +3,7 @@ import { FaWhatsapp, FaArrowRight } from 'react-icons/fa'
 import { STATISTICS } from '../config/constants.js'
 import { usePayment } from '../context/PaymentContext.jsx'
 import ContactForm from './ContactForm.jsx'
+import Picture from './Picture.jsx'
 import { useState } from 'react'
 
 export default function CTA() {
@@ -38,7 +39,7 @@ export default function CTA() {
               transition={{ delay: 0.2, type: 'spring' }}
               className="w-20 h-20 rounded-full bg-white/100 backdrop-blur-sm flex items-center justify-center mx-auto mb-8"
             >
-              <img src="/Logo/test-logo.png" alt="Tanu Holistic Wellness - Certified Yoga Therapist" className="w-16 h-16 rounded-full object-cover" width="64" height="64" loading="lazy" />
+              <Picture src="/Logo/test-logo.png" alt="Tanu Holistic Wellness - Certified Yoga Therapist" className="w-16 h-16 rounded-full object-cover" width="64" height="64" loading="lazy" />
             </motion.div>
 
             {/* Heading */}

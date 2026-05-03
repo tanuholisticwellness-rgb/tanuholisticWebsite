@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { FaArrowRight } from 'react-icons/fa'
 import { HOW_IT_WORKS_STEPS } from '../config/constants.js'
+import Picture from './Picture.jsx'
 
 export default function HowItWorks() {
   return (
@@ -53,10 +54,11 @@ export default function HowItWorks() {
                       {step.number}
                     </span>
                     <div className="w-14 h-14 rounded-2xl overflow-hidden shadow-sage group-hover:scale-110 transition-transform duration-300">
-                      <img
+                      <Picture
                         src={step.image}
                         alt={step.title}
                         className="w-full h-full object-cover"
+                        loading="lazy"
                       />
                     </div>
                   </div>
@@ -97,10 +99,11 @@ export default function HowItWorks() {
                         {step.number}
                       </span>
                       <div className="w-12 h-12 rounded-xl overflow-hidden shadow-md">
-                        <img
+                        <Picture
                           src={step.image}
                           alt={step.title}
                           className="w-full h-full object-cover"
+                          loading="lazy"
                         />
                       </div>
                     </div>

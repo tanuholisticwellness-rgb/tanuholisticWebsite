@@ -8,6 +8,7 @@ import {
   FaChevronDown,
 } from 'react-icons/fa'
 import { CERTIFICATIONS } from '../config/constants.js'
+import Picture from './Picture.jsx'
 
 export default function About() {
   const [showAllCerts, setShowAllCerts] = useState(false)
@@ -22,7 +23,7 @@ export default function About() {
         <div className="lg:hidden">
           {/* Header */}
           <span className="mb-4 inline-flex justify-center align-center gap-2 badge badge-teal text-base sm:text-lg font-semibold">
-            <img src="/Logo/test-logo.png" alt="Tanu Holistic Wellness - Certified Yoga Therapist" className="w-10 h-10 rounded-full object-cover" width="40" height="40" loading="lazy" />
+            <Picture src="/Logo/test-logo.png" alt="Tanu Holistic Wellness - Certified Yoga Therapist" className="w-10 h-10 rounded-full object-cover" width="40" height="40" loading="lazy" />
             About Your Instructor
           </span>
           <h2 className="heading-display text-2xl md:text-3xl lg:text-4xl mb-4 leading-tight">
@@ -90,7 +91,7 @@ export default function About() {
             {/* Main Image */}
             <div className="relative">
               <div className="rounded-4xl overflow-hidden shadow-2xl">
-                <img
+                <Picture
                   src="/WhatsApp Image 2026-03-30 at 19.07.44.jpeg"
                   alt="Tanu - Certified Yoga Therapist specializing in PCOD, thyroid, pregnancy yoga, and holistic women's wellness"
                   className="w-full h-[300px] sm:h-[400px] lg:h-[550px] object-cover"
@@ -150,7 +151,7 @@ export default function About() {
           >
             {/* Header */}
             <span className="badge badge-teal mb-4 inline-flex text-base sm:text-lg font-semibold">
-              <img src="/Logo/test-logo.png" alt="Tanu Holistic Wellness - Certified Yoga Therapist" className="w-12 h-12 rounded-full object-cover" width="48" height="48" loading="lazy" />
+              <Picture src="/Logo/test-logo.png" alt="Tanu Holistic Wellness - Certified Yoga Therapist" className="w-12 h-12 rounded-full object-cover" width="48" height="48" loading="lazy" />
               About Your Instructor
             </span>
             <h2 className="heading-display text-3xl sm:text-4xl lg:text-5xl mb-6 leading-tight">

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaWhatsapp, FaShieldAlt, FaCheck, FaCopy, FaTimes, FaSpinner } from 'react-icons/fa'
 import { usePayment } from '../context/PaymentContext.jsx'
-import { WHATSAPP_NUMBER, SITE_CONFIG } from '../config/constants.js'
+import { WHATSAPP_NUMBER, WHATSAPP_COUNTRY_CODE, SITE_CONFIG } from '../config/constants.js'
 import { sendPaymentNotification } from '../utils/notifications.js'
 import { submitPayment } from '../utils/sheetMonkey.js'
 
@@ -129,7 +129,7 @@ export default function PaymentModal() {
     await submitPayment(paymentData)
     // Also open WhatsApp
     sendPaymentNotification(paymentData)
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank')
+    window.open(`https://wa.me/${WHATSAPP_COUNTRY_CODE}${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank')
     setIsSubmitting(false)
   }
 
@@ -319,7 +319,7 @@ export default function PaymentModal() {
             <div className="mt-4 text-center">
               <p className="text-xs text-sage-400">
                 Need help?{' '}
-                <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappHelpMessage}`} target="_blank" rel="noreferrer" className="text-sage-600 font-semibold hover:text-sage-700">
+                <a href={`https://wa.me/${WHATSAPP_COUNTRY_CODE}${WHATSAPP_NUMBER}?text=${whatsappHelpMessage}`} target="_blank" rel="noreferrer" className="text-sage-600 font-semibold hover:text-sage-700">
                   WhatsApp us
                 </a>
                 {' '}or{' '}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaQuoteLeft, FaStar, FaPlay, FaQuoteRight, FaUser } from 'react-icons/fa'
 import { TESTIMONIAL_CATEGORIES } from '../config/constants.js'
+import Picture from './Picture.jsx'
 
 const testimonials = [
   {
@@ -161,10 +162,11 @@ export default function Testimonials() {
                   {imageErrors[testimonial.name] ? (
                     <FaUser className="text-sage-400 text-xl" />
                   ) : (
-                    <img
+                    <Picture
                       src={testimonial.image}
                       alt={testimonial.name}
                       className="w-full h-full object-cover"
+                      loading="lazy"
                       onError={() => handleImageError(testimonial.name)}
                     />
                   )}
@@ -234,10 +236,11 @@ export default function Testimonials() {
                       {imageErrors[testimonial.name] ? (
                         <FaUser className="text-sage-400 text-lg" />
                       ) : (
-                        <img
+                        <Picture
                           src={testimonial.image}
                           alt={testimonial.name}
                           className="w-full h-full object-cover"
+                          loading="lazy"
                           onError={() => handleImageError(testimonial.name)}
                         />
                       )}

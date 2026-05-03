@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaWhatsapp, FaPhone } from 'react-icons/fa'
+import { FaWhatsapp, FaUserPlus } from 'react-icons/fa'
 import { openWhatsApp } from '../config/constants.js'
 import { usePayment } from '../context/PaymentContext.jsx'
 
@@ -82,7 +82,7 @@ export default function MobileStickyBar() {
         >
           {/* Main Bar */}
           <div className="bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.1)] border-t border-sage-100">
-            <div className="flex items-center justify-between gap-3 p-3">
+            <div className="max-w-2xl mx-auto flex items-center justify-between gap-3 p-3">
               {/* WhatsApp Button */}
               <button
                 onClick={() => openWhatsApp()}
@@ -97,13 +97,13 @@ export default function MobileStickyBar() {
                 onClick={() => openRegistration()}
                 className="btn btn-primary flex-1 rounded-xl py-3 text-sm"
               >
-                <FaPhone className="text-lg" />
+                <FaUserPlus className="text-lg" />
                 <span>Enroll Now</span>
               </button>
             </div>
 
             {/* Optional: Mini Info Bar */}
-            <div className="px-3 pb-2 flex items-center justify-center gap-4 text-xs text-text-muted">
+            <div className="max-w-2xl mx-auto px-3 pb-2 flex items-center justify-center gap-4 text-xs text-text-muted">
               <span className="flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-sage-400" />
                 5000+ Students
@@ -114,9 +114,6 @@ export default function MobileStickyBar() {
               </span>
             </div>
           </div>
-
-          {/* Spacer to prevent content overlap */}
-          <div className="h-[80px] lg:h-0" />
         </motion.div>
       )}
     </AnimatePresence>

@@ -484,7 +484,7 @@ Organize content around 4 pillars:
   },
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+91-97794-77536",
+    "telephone": "+91-87963-77536",
     "contactType": "customer service",
     "availableLanguage": ["English", "Hindi"],
     "areaServed": "IN"

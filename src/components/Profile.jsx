@@ -44,7 +44,7 @@ export default function Profile() {
               {[
                 { icon: FaUser, label: 'Full Name', value: 'Tanu Wellness Member' },
                 { icon: FaEnvelope, label: 'Email', value: 'member@tanuwellness.com' },
-                { icon: FaPhone, label: 'Phone', value: '+91 97794 77536' },
+                { icon: FaPhone, label: 'Phone', value: '+91 87963 77536' },
                 { icon: FaCalendar, label: 'Member Since', value: 'January 2024' },
               ].map((field, index) => (
                 <motion.div

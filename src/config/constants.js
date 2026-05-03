@@ -4,9 +4,9 @@
 // ============================================
 
 // WhatsApp Configuration
-export const WHATSAPP_NUMBER = '9779477536'; // Without country code
+export const WHATSAPP_NUMBER = '8796377536'; // Without country code
 export const WHATSAPP_COUNTRY_CODE = '91';
-export const WHATSAPP_DISPLAY = '+91 97794 77536';
+export const WHATSAPP_DISPLAY = '+91 87963 77536';
 
 export const WHATSAPP_MESSAGES = {
   initial: 'Hi Tanu! I want to know more about your yoga programs.',
@@ -15,6 +15,8 @@ export const WHATSAPP_MESSAGES = {
   backpain: 'Hi! I am interested in your Back Pain Cervical / Sciatica program.',
   pregnancy: 'Hi! I am interested in your Prenatal / Postnatal Pregnancy Yoga program.',
   arthritis: 'Hi! I am interested in your Arthritis Joint Pains Recovery Yoga program.',
+  thyroid: 'Hi! I am interested in your Thyroid Balance & Recovery yoga program.',
+  weightloss: 'Hi! I am interested in your Weight Loss & Holistic Wellness yoga program.',
   general: 'Hi! I want to join your yoga program. Can you help me?',
 };
 
@@ -31,7 +33,7 @@ export const SITE_CONFIG = {
   description: 'Expert yoga therapy for women dealing with PCOD, thyroid, fertility challenges, pregnancy, joint pain, and more. Drug-free, 100% natural methods. 5+ years of dedicated experience.',
   url: 'https://tanuholisticwellness.com',
   email: 'tanuholisticwellness@gmail.com',
-  phone: '+91 97794 77536',
+  phone: '+91 87963 77536',
   address: '1-607, Gali no 1, Shiv Mandir Block D, Tigri Extension, in front of Sai Mandir',
   mapsUrl: 'https://www.google.com/maps/dir//28.5090581,77.2439384/@28.5090581,77.2413635,17z/data=!4m6!1m5!3m4!2zMjjCsDMwJzMyLjYiTiA3N8KwMTQnMzguMiJF!8m2!3d28.5090581!4d77.2439384?hl=en&entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D',
 };
@@ -142,14 +144,38 @@ export const PROGRAMS = [
     results: ['Pain relief', 'Better mobility', 'Reduced stiffness'],
     image: '/productImage/p4.jpeg',
   },
+  {
+    id: 'thyroid',
+    name: 'Thyroid Balance & Recovery',
+    shortName: 'Thyroid Care',
+    description: 'Restore thyroid health and energy with targeted yoga therapy',
+    category: 'thyroid',
+    icon: 'leaf',
+    color: 'teal',
+    results: ['Hormone balance', 'Boosted metabolism', 'Reduced fatigue'],
+    image: '/productImage/p5.jpeg',
+  },
+  {
+    id: 'weightloss',
+    name: 'Weight Loss & Holistic Wellness',
+    shortName: 'Weight Loss',
+    description: 'Sustainable weight loss through yoga, mindful diet, and lifestyle changes',
+    category: 'wellness',
+    icon: 'sparkles',
+    color: 'mint',
+    results: ['Healthy weight loss', 'Improved energy', 'Better digestion'],
+    image: '/productImage/p6.jpeg',
+  },
 ];
 
 // Program Filters
 export const PROGRAM_FILTERS = [
   { id: 'all', name: 'All Programs' },
   { id: 'hormonal', name: 'PCOD/PCOS' },
+  { id: 'thyroid', name: 'Thyroid' },
   { id: 'pain', name: 'Pain Relief' },
   { id: 'pregnancy', name: 'Pregnancy' },
+  { id: 'wellness', name: 'Weight Loss' },
 ];
 
 // Pricing Tiers - NEW PRICING PLANS

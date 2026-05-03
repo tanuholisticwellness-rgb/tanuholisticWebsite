@@ -14,6 +14,7 @@ import WhatsAppButton from '../components/WhatsAppButton.jsx'
 import MobileStickyBar from '../components/MobileStickyBar.jsx'
 import RegistrationModal from '../components/RegistrationModal.jsx'
 import PaymentModal from '../components/PaymentModal.jsx'
+import MediaGallery from '../components/MediaGallery.jsx'
 
 export default function HomePage() {
   return (
@@ -45,7 +46,7 @@ export default function HomePage() {
         <Inclusions />
         <Pricing />
         <Testimonials />
-        {/* <MediaGallery /> */}
+        <MediaGallery />
         <CTA />
       </main>
 

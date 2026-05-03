@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import { openWhatsApp } from '../config/constants.js'
+import Picture from './Picture.jsx'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -98,7 +99,7 @@ export default function Header() {
             to="/"
             className="flex items-center gap-2 group"
           >
-            <img
+            <Picture
               src="/Logo/test-logo.png"
               alt="Tanu Holistic Wellness Logo - Yoga for Women's Hormonal Health, PCOD, Thyroid & Pregnancy"
               className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"

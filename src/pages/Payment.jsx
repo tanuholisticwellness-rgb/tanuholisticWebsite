@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { FaWhatsapp, FaShieldAlt, FaCheck, FaCopy } from 'react-icons/fa'
-import { SITE_CONFIG, WHATSAPP_NUMBER } from '../config/constants.js'
+import { SITE_CONFIG, WHATSAPP_NUMBER, WHATSAPP_COUNTRY_CODE } from '../config/constants.js'
 
 // ============================================================
 // ⚠️  EDIT THESE VALUES
@@ -214,7 +214,7 @@ export default function Payment() {
   }, [])
 
   const handleWhatsApp = () => {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Tanu, I have just made a payment. Here is my payment screenshot.')}`, '_blank')
+    window.open(`https://wa.me/${WHATSAPP_COUNTRY_CODE}${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Tanu, I have just made a payment. Here is my payment screenshot.')}`, '_blank')
   }
 
   return (

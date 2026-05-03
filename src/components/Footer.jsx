@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { FaFacebook, FaInstagram, FaYoutube, FaWhatsapp, FaHeart, FaEnvelope, FaPhone } from 'react-icons/fa'
+import { FaFacebook, FaInstagram, FaYoutube, FaWhatsapp, FaHeart, FaEnvelope, FaPhoneAlt } from 'react-icons/fa'
 import { openWhatsApp, openEmail, openPhone, SOCIAL_LINKS } from '../config/constants.js'
+import Picture from './Picture.jsx'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -9,11 +10,11 @@ export default function Footer() {
     <footer className="bg-sage-800 text-white">
       <div className="container-custom pt-14">
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 mb-6">
           {/* Brand Column */}
-          <div className="lg:col-span-1">
+          <div className="max-w-md">
             <div className="flex items-center gap-3 mb-6">
-              <img
+              <Picture
                 src="/Logo/test-logo.png"
                 alt="Tanu Holistic Wellness - Yoga for Women's Hormonal Health, PCOD, Thyroid & Pregnancy"
                 className="h-12 w-auto object-contain bg-white/80 rounded-full p-1"
@@ -42,31 +43,31 @@ export default function Footer() {
                 <li>
                   <button
                     onClick={() => openEmail()}
-                    className="flex items-start gap-3 text-white/80 hover:text-white transition-colors text-sm group"
+                    className="flex items-center gap-3 text-white/80 hover:text-white transition-colors text-sm group"
                   >
-                    <FaEnvelope className="mt-0.5 shrink-0" />
+                    <FaEnvelope className="shrink-0 text-base" />
                     <span>tanuholisticwellness@gmail.com</span>
                   </button>
                 </li>
                 <li>
                   <button
                     onClick={() => openPhone()}
-                    className="flex items-start gap-3 text-white/80 hover:text-white transition-colors text-sm group"
+                    className="flex items-center gap-3 text-white/80 hover:text-white transition-colors text-sm group"
                   >
-                    <FaPhone className="mt-0.5 shrink-0" />
-                    <span>+91 97794 77536</span>
+                    <FaPhoneAlt className="shrink-0 text-sm" />
+                    <span>+91 87963 77536</span>
                   </button>
                 </li>
               </ul>
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3 mt-4">
+            <div className="flex items-center gap-3 mt-6 pt-6 border-t border-white/10">
               <a
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all"
                 aria-label="Facebook"
               >
                 <FaFacebook />
@@ -75,7 +76,7 @@ export default function Footer() {
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all"
                 aria-label="Instagram"
               >
                 <FaInstagram />
@@ -84,14 +85,14 @@ export default function Footer() {
                 href={SOCIAL_LINKS.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all"
                 aria-label="YouTube"
               >
                 <FaYoutube />
               </a>
               <button
                 onClick={() => openWhatsApp()}
-                className="w-10 h-10 rounded-full bg-[#25D366]/20 flex items-center justify-center hover:bg-[#25D366]/30 transition-colors text-[#25D366]"
+                className="w-10 h-10 rounded-full bg-[#25D366]/20 flex items-center justify-center hover:bg-[#25D366]/30 hover:scale-110 transition-all text-[#25D366]"
                 aria-label="WhatsApp"
               >
                 <FaWhatsapp />
@@ -101,7 +102,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-wider text-white/60">
+            <h4 className="font-bold text-sm uppercase tracking-wider text-white/60 mb-5">
               Quick Links
             </h4>
             <ul className="space-y-3">
@@ -147,8 +148,8 @@ export default function Footer() {
           <p className="text-sm text-white/60">
             © {currentYear} Tanu Holistic Wellness. All rights reserved.
           </p>
-          <p className="text-xs text-white/40 p-2">
-            Made with <FaHeart className="inline text-coral-300 text-[10px]" /> for women's wellness
+          <p className="text-xs text-white/40 p-2 inline-flex items-center justify-center gap-1.5">
+            Made with <FaHeart className="text-coral-300 text-[10px]" /> for women's wellness
           </p>
         </div>
       </div>

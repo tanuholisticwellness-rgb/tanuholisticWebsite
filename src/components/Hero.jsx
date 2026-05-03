@@ -2,31 +2,28 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { FaShieldAlt, FaAward, FaHeart, FaArrowRight, FaCheck, FaTimes } from 'react-icons/fa'
 import { openWhatsApp, CERTIFICATIONS, USPs } from '../config/constants.js'
+import Picture from './Picture.jsx'
 
 
 export default function Hero() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
 
-  // Image cycling state
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const heroImages = [
-    '/PositionForHero/WhatsApp Image 2026-03-26 at 18.03.18.jpeg',
-    '/PositionForHero/WhatsApp Image 2026-03-24 at 16.17.50 (1).jpeg',
-    '/PositionForHero/WhatsApp Image 2026-03-24 at 16.17.50.jpeg',
-    '/PositionForHero/WhatsApp Image 2026-03-24 at 16.17.51.jpeg',
-    '/PositionForHero/WhatsApp Image 2026-03-24 at 16.18.22.jpeg',
-    '/PositionForHero/WhatsApp Image 2026-03-24 at 16.18.23 (1).jpeg',
-    '/PositionForHero/WhatsApp Image 2026-03-24 at 16.18.23.jpeg',
-    '/PositionForHero/WhatsApp Image 2026-03-24 at 16.18.24.jpeg',
+    '/PositionForHero/1.png',
+    '/PositionForHero/2.png',
+    '/PositionForHero/3.png',
+    '/PositionForHero/4.png',
+    '/PositionForHero/5.png',
+    '/PositionForHero/6.jpeg',
   ]
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
-  // Auto-cycle images every 4 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % heroImages.length)
     }, 4000)
     return () => clearInterval(interval)
-  }, [])
+  }, [heroImages.length])
 
   return (
     <section id="home" className="relative h-full xl:h-[calc(100vh-142px)] flex items-center overflow-hidden md:pt-12 pt-8 lg:pt-0">
@@ -161,15 +158,15 @@ export default function Hero() {
             className="order-1 lg:order-2 relative"
           >
             {/* Main Image Container */}
-            <div className="relative">
-              <div className="relative rounded-[2rem] overflow-hidden shadow-2xl">
-                <img
+            <div className="relative w-full max-w-[560px] mx-auto">
+              <div className="relative rounded-[2rem] overflow-hidden shadow-2xl bg-sage-50 aspect-[6/5]">
+                <Picture
                   src={heroImages[currentImageIndex]}
                   alt="Tanu - Yoga Therapist teaching women's wellness"
-                  className="w-full h-[400px] sm:h-[450px] lg:h-[550px] object-cover"
+                  className="w-full h-full object-contain"
                 />
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-sage-900/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-sage-900/30 to-transparent pointer-events-none" />
               </div>
 
               {/* Floating Card - Instructor */}
@@ -180,7 +177,7 @@ export default function Hero() {
                 className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-white rounded-2xl p-4 sm:p-6 shadow-xl max-w-[200px] sm:max-w-[240px]"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <img
+                  <Picture
                     src="/Logo/test-logo.png"
                     alt="Tanu - Certified Yoga Therapist at Tanu Holistic Wellness"
                     className="w-12 h-12 rounded-full object-cover"

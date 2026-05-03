@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { FaCheck, FaArrowRight, FaClock, FaUsers } from 'react-icons/fa'
 import { PROGRAMS, PROGRAM_FILTERS, openWhatsApp } from '../config/constants.js'
 import { usePayment } from '../context/PaymentContext.jsx'
+import Picture from './Picture.jsx'
 
 const colorClasses = {
   coral: {
@@ -96,6 +97,32 @@ const programDetails = {
       'Progress tracking',
     ],
   },
+  thyroid: {
+    duration: '3-6 months',
+    students: '1500+',
+    results: ['Hormone balance', 'Boosted metabolism', 'Reduced fatigue'],
+    features: [
+      'Thyroid-stimulating asanas',
+      'Throat-focused pranayama',
+      'Energy-boosting sequences',
+      'Metabolism support diet plan',
+      'Stress reduction techniques',
+      'Weekly progress tracking',
+    ],
+  },
+  weightloss: {
+    duration: '2-4 months',
+    students: '1200+',
+    results: ['Healthy weight loss', 'Improved energy', 'Better digestion'],
+    features: [
+      'Fat-burning yoga sequences',
+      'Core-strengthening asanas',
+      'Sustainable diet guidance',
+      'Detox & cleansing practices',
+      'Lifestyle transformation support',
+      'Weekly progress reviews',
+    ],
+  },
 }
 
 export default function Programs() {
@@ -158,8 +185,8 @@ export default function Programs() {
           ))}
         </motion.div>
 
-        {/* Programs Grid - Desktop: Grid, Mobile: Horizontal Scroll */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        {/* Programs Grid - Desktop: 3-col grid with equal-height cards */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto">
           {filteredPrograms.map((program, index) => {
             const colors = colorClasses[program.color] || colorClasses.sage
             const details = programDetails[program.id] || {}
@@ -172,43 +199,43 @@ export default function Programs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className={`${colors.bg} rounded-3xl overflow-hidden border ${colors.border} transition-all duration-500 group hover:shadow-card-hover hover:-translate-y-1`}
+                className={`${colors.bg} rounded-3xl overflow-hidden border ${colors.border} transition-all duration-500 group hover:shadow-card-hover hover:-translate-y-1 flex flex-col`}
               >
-                {/* Header with Image */}
-                <div className="flex items-start justify-between mb-6 p-6 lg:p-8">
-                  <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <img
-                      src={program.image}
-                      alt={`${program.name} - Yoga therapy program for ${program.description}`}
-                      className="w-full h-full object-cover"
-                      width="64"
-                      height="64"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="text-right">
-                    <div className="flex items-center gap-1 text-text-muted text-xs">
-                      <FaUsers className="text-[10px]" />
-                      {details.students || '500+'}
-                    </div>
+                {/* Image Banner with Floating Stat Badge */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Picture
+                    src={program.image}
+                    alt={`${program.name} - Yoga therapy program for ${program.description}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  {/* Subtle gradient for badge legibility */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+                  {/* Students badge */}
+                  <div className="absolute top-3 right-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">
+                    <FaUsers className={`${colors.text} text-[10px]`} />
+                    <span className="text-xs font-semibold text-text-heading">{details.students || '500+'}</span>
                   </div>
                 </div>
 
-                <div className="px-6 lg:px-8 pb-6 lg:pb-8">
-                  {/* Title & Description */}
-                  <h3 className="text-xl font-bold text-text-heading mb-2 heading-display">
+                {/* Content */}
+                <div className="p-6 lg:p-7 flex flex-col flex-1">
+                  {/* Title — clamped to 2 lines for consistent heights */}
+                  <h3 className="text-xl font-bold text-text-heading mb-3 heading-display line-clamp-2 min-h-[3.5rem]">
                     {program.name}
                   </h3>
-                  <p className="text-text-body text-sm">
+
+                  {/* Description — clamped to 2 lines */}
+                  <p className="text-text-body text-sm leading-relaxed mb-4 line-clamp-2">
                     {program.description}
                   </p>
 
-                  {/* Quick Results */}
-                  <div className="flex flex-wrap gap-2 mb-2">
+                  {/* Quick Results chips */}
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {details.results?.map((result, i) => (
                       <span
                         key={i}
-                        className={`px-3 py-1 rounded-full text-xs font-medium ${colors.text} bg-white/60`}
+                        className={`px-3 py-1 rounded-full text-xs font-medium ${colors.text} bg-white/70`}
                       >
                         {result}
                       </span>
@@ -216,8 +243,8 @@ export default function Programs() {
                   </div>
 
                   {/* Duration */}
-                  <div className="flex items-center gap-2 text-text-muted text-sm mb-6">
-                    <FaClock className="text-[10px]" />
+                  <div className="flex items-center gap-2 text-text-muted text-sm mb-5">
+                    <FaClock className="text-[11px]" />
                     <span>Duration: {details.duration || '3 months'}</span>
                   </div>
 
@@ -227,7 +254,7 @@ export default function Programs() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="mb-6 pt-6 border-t border-sage-100/50"
+                      className="mb-5 pt-5 border-t border-sage-100/60"
                     >
                       <p className="text-sm font-semibold text-text-heading mb-3">
                         What's Included:
@@ -243,8 +270,8 @@ export default function Programs() {
                     </motion.div>
                   )}
 
-                  {/* Actions */}
-                  <div className="flex gap-3">
+                  {/* Actions — pinned to bottom of card */}
+                  <div className="flex gap-3 mt-auto pt-2">
                     <button
                       onClick={() =>
                         setExpandedCard(isExpanded ? null : program.id)
@@ -283,7 +310,7 @@ export default function Programs() {
                     {/* Header with Image */}
                     <div className="flex items-start justify-between mb-4 p-5">
                       <div className="w-12 h-12 rounded-xl overflow-hidden shadow-md">
-                        <img
+                        <Picture
                           src={program.image}
                           alt={`${program.name} - Yoga therapy program for ${program.description}`}
                           className="w-full h-full object-cover"
